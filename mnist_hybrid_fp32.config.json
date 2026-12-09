@@ -1,0 +1,43 @@
+{
+ "task": "mnist",
+ "seed": 0,
+ "model": {
+  "kind": "mnist_md",
+  "md": {
+   "cell": "gru",
+   "agg": "avg",
+   "hidden": 32,
+   "dirs": 4
+  },
+  "head": "pool",
+  "dropout": 0.3,
+  "frontend": {
+   "ch": 32,
+   "n_res": 1,
+   "pool": 1
+  }
+ },
+ "aug": {
+  "rot": 10.0,
+  "shift": 0.1,
+  "scale": 0.1,
+  "shear": 5.0
+ },
+ "train": {
+  "epochs": 35,
+  "batch": 512,
+  "lr": 0.004,
+  "wd": 0.0001,
+  "sched": "cosine",
+  "warmup_epochs": 1,
+  "clip": 0.0,
+  "patience": 7,
+  "prune": {
+   "3": 93.0
+  },
+  "max_minutes": 76.87626269261042,
+  "label_smoothing": 0.0,
+  "amp": true
+ },
+ "name": "M2_hybrid_gru_h32"
+}
